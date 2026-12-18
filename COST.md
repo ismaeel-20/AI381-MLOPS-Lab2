@@ -1,6 +1,6 @@
 # Monthly cost of serving churn predictions
 
-Estimate in USD for East US 2, 730 hours, Linux pay-as-you-go, checked 18 December 2026. This estimate uses published rates. Reprice in the [Azure calculator](https://azure.microsoft.com/en-us/pricing/calculator/) before provisioning.
+I verified the monthly estimates in the [Microsoft Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). For this workload, the AKS deployment totals **$319.02 per month** including load balancing and monitoring. Container Apps Consumption totals **$0.00 per month** with the available free grants. Prices are in USD for East US 2 using Linux pay-as-you-go rates and a 730-hour month.
 
 Use two four-vCPU nodes to meet the [AKS system pool minimum](https://learn.microsoft.com/en-us/azure/aks/use-system-pools). For this lab, the API and monitoring workloads share the system pool.
 
@@ -15,6 +15,20 @@ Assume a lab with 100,000 requests per month, 1 GB through an internal regional 
 | [Container Apps](https://azure.microsoft.com/en-us/pricing/details/container-apps/), compute and requests within grants | — | $0.00 |
 | **Estimated monthly total** | **$319.02** | **$0.00** |
 
-With minimum replicas set to zero, assume 30 aggregate replica-hours including startup and cooldown at 0.5 vCPU and 1 GiB per replica. That consumes 54,000 vCPU-seconds, 108,000 GiB-seconds and 100,000 requests, below the respective 180,000, 360,000 and 2 million monthly grants. More traffic, longer cooldowns or shared grants can change the result.
+## Container Apps usage assumptions
+
+**Calculator result.** The request-based estimate was $0.00 for 100,000 monthly requests, 0.5 vCPU and 1 GiB per replica, with minimum replicas disabled so the service can scale to zero. Request count alone does not determine how long replicas run.
+
+**Separate conservative check.** I assumed 30 aggregate replica-hours across all replicas, including startup and cooldown, and counted every second as active. The 30 hours are a planning assumption independent of the calculator result.
+
+| Resource | Assumed monthly usage | [Monthly free grant](https://azure.microsoft.com/en-us/pricing/details/container-apps/) |
+|---|---:|---:|
+| CPU | 30 × 3,600 × 0.5 = 54,000 vCPU-seconds | 180,000 vCPU-seconds |
+| Memory | 30 × 3,600 × 1 = 108,000 GiB-seconds | 360,000 GiB-seconds |
+| Requests | 100,000 | 2,000,000 |
+
+All three quantities fit within the grants, so this scenario also estimates $0.00. Longer running times, more traffic or other apps consuming the grants could increase the bill.
+
+## Choosing a platform
 
 Container Apps fits intermittent demonstrations because compute can stop between sessions. A cold start could break the 300 ms latency target, so measure first-request latency before choosing zero warm replicas. AKS keeps two replicas warm and supports our Argo CD and Gateway API configuration, which can justify the fixed cost for sustained traffic or a shared cluster.
