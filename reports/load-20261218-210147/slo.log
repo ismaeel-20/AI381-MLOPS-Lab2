@@ -1,0 +1,6 @@
+churn:availability:ratio_5m ok  
+churn:latency_p95:5m ok  
+ChurnApiAvailabilitySLOBreach ok inactive 
+ChurnApiLatencySLOBreach ok inactive 
+churn:availability:ratio_5m = 100.000 %
+churn:latency_p95:5m = 243.810 ms

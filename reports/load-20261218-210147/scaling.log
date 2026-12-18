@@ -1,0 +1,172 @@
+2026-12-18T21:01:47+03:00
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 3%/60%   2         6         2          134m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           134m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   3m           154Mi           
+churn-api-674549c566-j4dnb   3m           125Mi           
+2026-12-18T21:01:58+03:00
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 3%/60%   2         6         2          134m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           134m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   3m           154Mi           
+churn-api-674549c566-j4dnb   3m           125Mi           
+2026-12-18T21:02:08+03:00
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 3%/60%   2         6         2          134m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           134m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   3m           154Mi           
+churn-api-674549c566-j4dnb   3m           125Mi           
+2026-12-18T21:02:19+03:00
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 3%/60%   2         6         2          134m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           134m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   27m          153Mi           
+churn-api-674549c566-j4dnb   64m          127Mi           
+2026-12-18T21:02:29+03:00
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 45%/60%   2         6         2          134m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           134m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   27m          153Mi           
+churn-api-674549c566-j4dnb   64m          127Mi           
+2026-12-18T21:02:39+03:00
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 45%/60%   2         6         2          134m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           134m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   27m          153Mi           
+churn-api-674549c566-j4dnb   64m          127Mi           
+2026-12-18T21:02:50+03:00
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 45%/60%   2         6         2          135m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           135m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   27m          153Mi           
+churn-api-674549c566-j4dnb   64m          127Mi           
+2026-12-18T21:03:00+03:00
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 45%/60%   2         6         2          135m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           135m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   27m          153Mi           
+churn-api-674549c566-j4dnb   64m          127Mi           
+2026-12-18T21:03:11+03:00
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 45%/60%   2         6         2          135m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           135m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   27m          153Mi           
+churn-api-674549c566-j4dnb   64m          127Mi           
+2026-12-18T21:03:21+03:00
+NAME        REFERENCE              TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 45%/60%   2         6         2          135m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/2     2            2           135m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   473m         155Mi           
+churn-api-674549c566-j4dnb   496m         129Mi           
+2026-12-18T21:03:32+03:00
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 484%/60%   2         6         2          135m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   2/4     4            2           135m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   473m         155Mi           
+churn-api-674549c566-j4dnb   496m         129Mi           
+2026-12-18T21:03:42+03:00
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 484%/60%   2         6         4          135m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   4/6     6            4           135m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   473m         155Mi           
+churn-api-674549c566-j4dnb   496m         129Mi           
+2026-12-18T21:03:53+03:00
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 484%/60%   2         6         6          136m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   6/6     6            6           136m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   473m         155Mi           
+churn-api-674549c566-j4dnb   496m         129Mi           
+2026-12-18T21:04:04+03:00
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 484%/60%   2         6         6          136m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   6/6     6            6           136m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-9d2fz   473m         155Mi           
+churn-api-674549c566-j4dnb   496m         129Mi           
+2026-12-18T21:04:14+03:00
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 484%/60%   2         6         6          136m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   6/6     6            6           136m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-2lmr4   494m         129Mi           
+churn-api-674549c566-9d2fz   492m         157Mi           
+churn-api-674549c566-dpfwd   462m         132Mi           
+churn-api-674549c566-gr77v   482m         174Mi           
+churn-api-674549c566-j4dnb   491m         131Mi           
+churn-api-674549c566-xhzm2   472m         159Mi           
+2026-12-18T21:04:25+03:00
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 491%/60%   2         6         6          136m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   6/6     6            6           136m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-2lmr4   494m         129Mi           
+churn-api-674549c566-9d2fz   492m         157Mi           
+churn-api-674549c566-dpfwd   462m         132Mi           
+churn-api-674549c566-gr77v   482m         174Mi           
+churn-api-674549c566-j4dnb   491m         131Mi           
+churn-api-674549c566-xhzm2   472m         159Mi           
+2026-12-18T21:04:35+03:00
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 491%/60%   2         6         6          136m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   6/6     6            6           136m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-2lmr4   494m         129Mi           
+churn-api-674549c566-9d2fz   492m         157Mi           
+churn-api-674549c566-dpfwd   462m         132Mi           
+churn-api-674549c566-gr77v   482m         174Mi           
+churn-api-674549c566-j4dnb   491m         131Mi           
+churn-api-674549c566-xhzm2   472m         159Mi           
+2026-12-18T21:04:46+03:00
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 491%/60%   2         6         6          137m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   6/6     6            6           137m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-2lmr4   494m         129Mi           
+churn-api-674549c566-9d2fz   492m         157Mi           
+churn-api-674549c566-dpfwd   462m         132Mi           
+churn-api-674549c566-gr77v   482m         174Mi           
+churn-api-674549c566-j4dnb   491m         131Mi           
+churn-api-674549c566-xhzm2   472m         159Mi           
+2026-12-18T21:04:58+03:00
+NAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+churn-api   Deployment/churn-api   cpu: 491%/60%   2         6         6          137m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+churn-api   6/6     6            6           137m
+NAME                         CPU(cores)   MEMORY(bytes)   
+churn-api-674549c566-2lmr4   494m         129Mi           
+churn-api-674549c566-9d2fz   492m         157Mi           
+churn-api-674549c566-dpfwd   462m         132Mi           
+churn-api-674549c566-gr77v   482m         174Mi           
+churn-api-674549c566-j4dnb   491m         131Mi           
+churn-api-674549c566-xhzm2   472m         159Mi           
