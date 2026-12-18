@@ -1,4 +1,4 @@
-# Lab 3, Part 5: train the candidates and run the promotion gate on every pull request and every push to main.
+# Retrain for validation. Only changes to model inputs can request promotion.
 # Red run = the gate blocked a model that is not good enough. That red run is what you show in your video.
 # Pins are the same full commit SHAs as in ci.yml. Update them on purpose, never by accident.
 name: train-and-gate
@@ -48,15 +48,49 @@ jobs:
           echo "BATCH=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
           BATCH="${GITHUB_SHA::7}" python -m src.train.train_mlflow
 
+      - name: Decide whether the release changes model inputs
+        id: inputs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Default to the full gate for manual runs and unavailable comparisons.
+          mode=promote
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch && -f "$RUNNER_TEMP/champion.json" ]] &&
+             git diff --quiet "$BASE" HEAD -- src ':!src/app/**' data scripts artifacts requirements-dev.txt docker-compose.mlflow.yml &&
+             git diff --quiet -I '^prometheus-client==[0-9.]*$' "$BASE" HEAD -- requirements.txt; then
+            mode=validate
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - name: Validate unchanged champion without promoting a replacement
+        if: steps.inputs.outputs.mode == 'validate'
+        run: |
+          python - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from scripts.promote import best_candidate, current_champion
+
+          champion = current_champion(Path(os.environ["RUNNER_TEMP"]) / "champion.json")
+          candidate = best_candidate(os.environ["BATCH"])  # Enforces the latency budget.
+          for key in ("model", "data_sha256", "f1", "auc"):
+              value = candidate[key]
+              if key in ("f1", "auc"):
+                  value = round(value, 3)  # Same precision as champion.json.
+              if value != champion[key]:
+                  raise SystemExit(f"Champion mismatch for {key}: {value} vs {champion[key]}")
+          print("Champion reproduced within latency budget. Keeping existing artifacts.")
+          PYTHON
+
       - name: Promotion gate (exit code 1 = blocked)
+        if: steps.inputs.outputs.mode == 'promote'
         run: python scripts/promote.py --champion-file "$RUNNER_TEMP/champion.json"
 
       - name: Summary
         if: always()
         run: |
           {
-            echo "### Gate"
-            echo "Batch \`${GITHUB_SHA::7}\`. See the step above for PROMOTED or BLOCKED."
+            echo "### Gate mode: ${{ steps.inputs.outputs.mode }}"
+            echo "Batch \`${GITHUB_SHA::7}\`. See the validation or promotion step above."
             echo "To record a promotion, commit \`artifacts/champion.json\`, \`artifacts/metadata.json\` and \`artifacts/model.joblib\` from your own run of \`scripts/promote.py\`."
           } >> "$GITHUB_STEP_SUMMARY"
 

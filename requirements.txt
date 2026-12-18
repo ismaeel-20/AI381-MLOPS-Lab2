@@ -4,3 +4,4 @@ joblib
 fastapi
 uvicorn
 jupyter
+prometheus-client==0.26.0

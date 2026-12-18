@@ -54,3 +54,12 @@ def test_deterministic_prediction():
     assert response1.status_code == 200
     assert response2.status_code == 200
     assert response1.json() == response2.json()
+
+
+def test_prediction_metrics():
+    assert client.post("/predict", json=VALID_CUSTOMER).status_code == 200
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert 'http_requests_total{path="/predict",status="200"}' in response.text
+    assert 'http_request_duration_seconds_bucket{le="0.3",path="/predict"}' in response.text
+    assert "churn_prediction_probability_bucket" in response.text
