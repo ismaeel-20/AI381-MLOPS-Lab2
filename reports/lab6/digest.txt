@@ -1,0 +1,1 @@
+ghcr.io/ismaeel-20/ai381-mlops-lab2-llm@sha256:caa5cd1ebf82c0d884107252b7a721a8272f68de2ccf5f0f8dddbad4288005ab

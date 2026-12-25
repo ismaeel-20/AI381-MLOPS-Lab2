@@ -1,0 +1,12 @@
+{
+  "model": "qwen2.5:3b",
+  "answer": "Hello! How can I assist you today?",
+  "usage": {
+    "prompt_tokens": 36,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 10,
+    "total_tokens": 46
+  }
+}
