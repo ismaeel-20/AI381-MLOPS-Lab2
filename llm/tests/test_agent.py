@@ -28,6 +28,8 @@ def test_agent_calls_the_churn_tool(monkeypatch):
     out = agent.answer("Will a month-to-month fiber customer with 5 months tenure leave?", client=FakeClient())
     assert out["tool_calls"][0]["name"] == "predict_churn"
     assert "0.71" in out["answer"]
+    assert out["answer"].endswith("[Source: predict_churn /predict]")
+    assert out["answer"].count("[Source:") == 1
 
 
 def test_golden_contract():

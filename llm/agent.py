@@ -114,7 +114,12 @@ def answer(question: str, client=None, model: str | None = None) -> dict:
         msg = reply.choices[0].message
         if not msg.tool_calls:
             sources = [h.source for h in hits]
-            return {"answer": strip_thinking(msg.content), "sources": sources, "tool_calls": tool_calls}
+            text = strip_thinking(msg.content)
+            # The probability comes from the API. The documents only provide context.
+            if any("churn_probability" in call["result"] for call in tool_calls):
+                text = re.sub(r"\[Source:[^\]]*\]", "", text, flags=re.I).strip()
+                text += " [Source: predict_churn /predict]"
+            return {"answer": text, "sources": sources, "tool_calls": tool_calls}
         calls = [
             {"id": c.id, "type": "function", "function": {"name": c.function.name, "arguments": c.function.arguments}}
             for c in msg.tool_calls
