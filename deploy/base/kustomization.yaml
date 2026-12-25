@@ -11,4 +11,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/ismaeel-20/ai381-mlops-lab2
-    newTag: "c7e33e5"
+    newTag: "4016c08"
