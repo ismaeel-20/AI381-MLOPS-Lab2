@@ -1,0 +1,52 @@
+{
+  "experiment": "2",
+  "trace": "tr-1cdaf6b682b27539eeb960d86cf26458",
+  "usage": {
+    "input_tokens": 1088,
+    "output_tokens": 83,
+    "total_tokens": 1171,
+    "cache_read_input_tokens": 874
+  },
+  "spans": [
+    {
+      "name": "answer",
+      "type": "AGENT",
+      "duration_ms": 37867.9,
+      "tokens": null
+    },
+    {
+      "name": "retrieve",
+      "type": "RETRIEVER",
+      "duration_ms": 34.7,
+      "tokens": null
+    },
+    {
+      "name": "Completions",
+      "type": "CHAT_MODEL",
+      "duration_ms": 32948.8,
+      "tokens": {
+        "input_tokens": 506,
+        "output_tokens": 61,
+        "total_tokens": 567,
+        "cache_read_input_tokens": 354
+      }
+    },
+    {
+      "name": "predict_churn",
+      "type": "TOOL",
+      "duration_ms": 153.9,
+      "tokens": null
+    },
+    {
+      "name": "Completions",
+      "type": "CHAT_MODEL",
+      "duration_ms": 4620.5,
+      "tokens": {
+        "input_tokens": 582,
+        "output_tokens": 22,
+        "total_tokens": 604,
+        "cache_read_input_tokens": 520
+      }
+    }
+  ]
+}

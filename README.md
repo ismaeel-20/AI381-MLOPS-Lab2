@@ -1,5 +1,6 @@
-
 # AI381 Lab 2 — Containerized Churn Prediction API
+
+[Lab 6 · LLM serving, tracing, evaluation and benchmarks](LAB6.md) · [Cost table](COST.md#lab-6) · [Evidence](reports/lab6/)
 
 [![CI](https://github.com/ismaeel-20/AI381-MLOPS-Lab2/actions/workflows/ci.yml/badge.svg)](https://github.com/ismaeel-20/AI381-MLOPS-Lab2/actions/workflows/ci.yml)
 

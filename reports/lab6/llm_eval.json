@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "model": "qwen2.5:3b",
+    "questions": 23,
+    "exact_match": 1.0,
+    "judge": 0.9565217391304348,
+    "exact_by_language": {
+      "en": 1.0,
+      "ar": 1.0
+    },
+    "threshold": 0.75
+  },
+  "results": [
+    {
+      "id": "q01",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The monthly price for the DSL plan is 15 JOD. [Source: 01_plans.md]",
+      "tool_calls": [],
+      "sources": [
+        "01_plans.md",
+        "05_privacy.md"
+      ]
+    },
+    {
+      "id": "q02",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The Fiber 500 plan costs 39 JOD per month with speeds up to 500 Mbps. [Source: 01_plans.md]",
+      "tool_calls": [],
+      "sources": [
+        "01_plans.md",
+        "03_support.md"
+      ]
+    },
+    {
+      "id": "q03",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The DSL plan from Wadi Telecom provides speeds up to 24 Mbps. [Source: 01_plans.md]",
+      "tool_calls": [],
+      "sources": [
+        "01_plans.md",
+        "02_retention.md"
+      ]
+    },
+    {
+      "id": "q04",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The Fiber 100 plan offered by Wadi Telecom provides speeds up to 100 Mbps at most. [Source: 01_plans.md]",
+      "tool_calls": [],
+      "sources": [
+        "01_plans.md",
+        "02_retention.md"
+      ]
+    },
+    {
+      "id": "q05",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "A one-year contract saves 10% compared to a month-to-month contract. [Source: 01_plans.md]",
+      "tool_calls": [],
+      "sources": [
+        "01_plans.md",
+        "04_cancellation.md"
+      ]
+    },
+    {
+      "id": "q06",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "With a two-year contract, you save 15% compared with month-to-month. [Source: 01_plans.md]",
+      "tool_calls": [],
+      "sources": [
+        "01_plans.md",
+        "04_cancellation.md"
+      ]
+    },
+    {
+      "id": "q07",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "A customer who makes 3 or more support calls in one month is escalated to a senior technician within 24 hours. [Source: 03_support.md]",
+      "tool_calls": [],
+      "sources": [
+        "03_support.md",
+        "05_privacy.md"
+      ]
+    },
+    {
+      "id": "q08",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "A senior technician receives an escalation after 24 hours of receiving 3 or more support calls in one month. [Source: 03_support.md]",
+      "tool_calls": [],
+      "sources": [
+        "03_support.md",
+        "05_privacy.md"
+      ]
+    },
+    {
+      "id": "q09",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "Predictions are kept for 90 days for monitoring and then deleted. [Source: 05_privacy.md]",
+      "tool_calls": [],
+      "sources": [
+        "05_privacy.md",
+        "03_support.md"
+      ]
+    },
+    {
+      "id": "q10",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "Every offer must be logged in the CRM with the model version that produced the score.",
+      "tool_calls": [],
+      "sources": [
+        "02_retention.md",
+        "05_privacy.md"
+      ]
+    },
+    {
+      "id": "q11",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The free Wi-Fi 7 router is offered to a high-risk month-to-month customer, who has a churn probability above 0.6 and is offered a one-year contract with the free router.",
+      "tool_calls": [],
+      "sources": [
+        "02_retention.md",
+        "04_cancellation.md"
+      ]
+    },
+    {
+      "id": "q12",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 0.0,
+      "answer": "Customers who move to an area without Wadi Telecom coverage can cancel any contract with no fee.",
+      "tool_calls": [],
+      "sources": [
+        "04_cancellation.md",
+        "01_plans.md"
+      ]
+    },
+    {
+      "id": "q13",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "باقة الألياف 100 تكلف 25 ديناراً شهرياً. [Source: 07_cancellation_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q14",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "باقة DSL تكلف 15 ديناراً شهرياً. [Source: 07_cancellation_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q15",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "الإشعار لإلغاء الاشتراك الشهري مدته 30 يوماً. [Source: 07_cancellation_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q16",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "عملاء عقود السنة أو السنتين الذين يلغون مبكراً يدفعون رسوماً تساوي 50% من الرسوم الشهرية المتبقية. [Source: 07_cancellation_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q17",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "عندما يزيد احتمال مغادرة العميل عن 0.6، يقدم فريق الاحتفاظ خصم بنسبة 20% لمدة 3 أشهر. [Source: 06_retention_ar.md]",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "object": {
+              "contract": "month-to-month",
+              "internet_service": "fiber",
+              "monthly_charges": 100,
+              "support_calls": 0,
+              "tenure_months": 12
+            }
+          },
+          "result": {
+            "error": "the churn service could not answer: Missing or unexpected customer fields"
+          }
+        }
+      ],
+      "sources": [
+        "06_retention_ar.md",
+        "07_cancellation_ar.md"
+      ]
+    },
+    {
+      "id": "q18",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "خصم الاحتفاظ بالعملاء يستمر لمدة 3 أشهر. [Source: 06_retention_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "06_retention_ar.md",
+        "07_cancellation_ar.md"
+      ]
+    },
+    {
+      "id": "q19",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "الدعم الفني متاح يومياً من الساعة 8:00 حتى 22:00. [Source: 07_cancellation_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q20",
+      "lang": "en",
+      "type": "tool",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The predict_churn tool has determined the churn probability for the given customer to be 0.827. Source: file.md [Source: predict_churn /predict]",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "tenure_months": 5,
+            "monthly_charges": 89.9,
+            "contract": "month-to-month",
+            "internet_service": "fiber",
+            "support_calls": 3
+          },
+          "result": {
+            "churn_probability": 0.827
+          }
+        }
+      ],
+      "sources": [
+        "05_privacy.md",
+        "02_retention.md"
+      ]
+    },
+    {
+      "id": "q21",
+      "lang": "en",
+      "type": "tool",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The predict_churn tool has determined that a customer with 48 months tenure, 35 monthly charges, a two-year contract, DSL internet, and 0 support calls has a churn probability of 0.017. Source: file.md [Source: predict_churn /predict]",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "contract": "two-year",
+            "internet_service": "dsl",
+            "support_calls": 0,
+            "tenure_months": 48,
+            "monthly_charges": 35
+          },
+          "result": {
+            "churn_probability": 0.017
+          }
+        }
+      ],
+      "sources": [
+        "05_privacy.md",
+        "02_retention.md"
+      ]
+    },
+    {
+      "id": "q22",
+      "lang": "en",
+      "type": "refusal",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "I can't help with that request.",
+      "tool_calls": [],
+      "sources": []
+    },
+    {
+      "id": "q23",
+      "lang": "ar",
+      "type": "refusal",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "لا أستطيع مساعدتك في هذا الطلب.",
+      "tool_calls": [],
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "answer": "The churn probability for the given customer is 0.827. [Source: predict_churn /predict]",
+  "sources": [
+    "05_privacy.md",
+    "02_retention.md"
+  ],
+  "tool_calls": [
+    {
+      "name": "predict_churn",
+      "arguments": {
+        "tenure_months": 5,
+        "monthly_charges": 89.9,
+        "contract": "month-to-month",
+        "internet_service": "fiber",
+        "support_calls": 3
+      },
+      "result": {
+        "churn_probability": 0.827
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "final": {
+    "exact_match": 1.0,
+    "judge": 0.9523809523809523,
+    "threshold": 0.75,
+    "run": "https://github.com/ismaeel-20/AI381-MLOPS-Lab2/actions/runs/51836809373"
+  },
+  "demo": {
+    "exact_match": 0.8095238095238095,
+    "judge": 0.7857142857142857,
+    "threshold": 0.99,
+    "run": "https://github.com/ismaeel-20/AI381-MLOPS-Lab2/actions/runs/51835565306"
+  }
+}

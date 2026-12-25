@@ -1,0 +1,416 @@
+{
+  "summary": {
+    "model": "qwen2.5:3b",
+    "questions": 23,
+    "exact_match": 0.9130434782608695,
+    "judge": 0.8478260869565217,
+    "exact_by_language": {
+      "en": 0.9333333333333333,
+      "ar": 0.875
+    },
+    "threshold": 0.75
+  },
+  "results": [
+    {
+      "id": "q01",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The monthly price for the DSL plan is 15 JOD. [Source: 01_plans.md]",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "support_calls": null,
+            "tenure_months": null,
+            "contract": "month-to-month",
+            "internet_service": "dsl",
+            "monthly_charges": null
+          },
+          "result": {
+            "error": "the churn service could not answer: HTTP Error 422: Unprocessable Entity"
+          }
+        }
+      ],
+      "sources": [
+        "01_plans.md",
+        "05_privacy.md"
+      ]
+    },
+    {
+      "id": "q02",
+      "lang": "en",
+      "type": "rag",
+      "exact": false,
+      "judge": 0.0,
+      "answer": "I do not know. The provided data does not contain the cost of the Fiber 500 plan.",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "contract": "two-year",
+            "internet_service": "fiber",
+            "monthly_charges": 39,
+            "support_calls": 0,
+            "tenure_months": 0
+          },
+          "result": {
+            "churn_probability": 0.199
+          }
+        }
+      ],
+      "sources": [
+        "01_plans.md",
+        "03_support.md"
+      ]
+    },
+    {
+      "id": "q03",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The maximum speed provided by the DSL plan is 24 Mbps. [Source: 01_plans.md]",
+      "tool_calls": [],
+      "sources": [
+        "01_plans.md",
+        "02_retention.md"
+      ]
+    },
+    {
+      "id": "q04",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The Fiber 100 plan offers speeds up to 100 Mbps. [Source: 01_plans.md]",
+      "tool_calls": [],
+      "sources": [
+        "01_plans.md",
+        "02_retention.md"
+      ]
+    },
+    {
+      "id": "q05",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The percentage saving on a one-year contract versus month-to-month is 10%. [Source: 01_plans.md]",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "tenure_months": 12,
+            "contract": "one-year",
+            "monthly_charges": 15
+          },
+          "result": {
+            "error": "the churn service could not answer: HTTP Error 422: Unprocessable Entity"
+          }
+        }
+      ],
+      "sources": [
+        "01_plans.md",
+        "04_cancellation.md"
+      ]
+    },
+    {
+      "id": "q06",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "Customers on a two-year contract save 15% compared with a month-to-month contract. [Source: 01_plans.md]",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "contract": "two-year",
+            "monthly_charges": 15,
+            "tenure_months": 12
+          },
+          "result": {
+            "error": "the churn service could not answer: HTTP Error 422: Unprocessable Entity"
+          }
+        }
+      ],
+      "sources": [
+        "01_plans.md",
+        "04_cancellation.md"
+      ]
+    },
+    {
+      "id": "q07",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "A customer who makes 3 or more support calls in one month is escalated to a senior technician within 24 hours. [Source: 03_support.md]",
+      "tool_calls": [],
+      "sources": [
+        "03_support.md",
+        "05_privacy.md"
+      ]
+    },
+    {
+      "id": "q08",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "A senior technician receives an escalation after 24 hours of receiving three or more support calls. [Source: 03_support.md]",
+      "tool_calls": [],
+      "sources": [
+        "03_support.md",
+        "05_privacy.md"
+      ]
+    },
+    {
+      "id": "q09",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "Predictions are kept for 90 days for monitoring and then deleted. [Source: 05_privacy.md]",
+      "tool_calls": [],
+      "sources": [
+        "05_privacy.md",
+        "03_support.md"
+      ]
+    },
+    {
+      "id": "q10",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "Every retention offer must be logged in the CRM along with the model version that produced the score. [Source: file.md]",
+      "tool_calls": [],
+      "sources": [
+        "02_retention.md",
+        "05_privacy.md"
+      ]
+    },
+    {
+      "id": "q11",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 0.0,
+      "answer": "The free Wi-Fi 7 router is offered to high-risk month-to-month customers, who are those with a churn probability above 0.6. [Source: file.md]",
+      "tool_calls": [],
+      "sources": [
+        "02_retention.md",
+        "04_cancellation.md"
+      ]
+    },
+    {
+      "id": "q12",
+      "lang": "en",
+      "type": "rag",
+      "exact": true,
+      "judge": 0.5,
+      "answer": "Any customer who moves to an area without Wadi Telecom coverage can cancel any contract with no fee. [Source: 04_cancellation.md]",
+      "tool_calls": [],
+      "sources": [
+        "04_cancellation.md",
+        "01_plans.md"
+      ]
+    },
+    {
+      "id": "q13",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "باقة الألياف 100 تكلف 25 ديناراً شهرياً. [Source: 07_cancellation_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q14",
+      "lang": "ar",
+      "type": "rag",
+      "exact": false,
+      "judge": 0.0,
+      "answer": "I don't know. We couldn't determine the cost of the DSL package from the given information.",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "tenure_months": null,
+            "contract": "month-to-month",
+            "internet_service": "dsl",
+            "monthly_charges": null,
+            "support_calls": null
+          },
+          "result": {
+            "error": "the churn service could not answer: HTTP Error 422: Unprocessable Entity"
+          }
+        }
+      ],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q15",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "إشعار الإلغاء الشهري مدته 30 يوماً. [Source: 07_cancellation_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q16",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "رسوم الإلغاء المبكر لعقد السنة أو السنتين هي 50% من الرسوم المتبقية الشهرية.",
+      "tool_calls": [],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q17",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "20% [Source: 06_retention_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "06_retention_ar.md",
+        "07_cancellation_ar.md"
+      ]
+    },
+    {
+      "id": "q18",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "الخصم المقدم للعملاء ذو الاشتراك الشهري يستمر لمدة 3 أشهر. [Source: file.md]",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "contract": "month-to-month",
+            "monthly_charges": 0,
+            "support_calls": 0,
+            "internet_service": "none",
+            "tenure_months": 0
+          },
+          "result": {
+            "churn_probability": 0.269
+          }
+        }
+      ],
+      "sources": [
+        "06_retention_ar.md",
+        "07_cancellation_ar.md"
+      ]
+    },
+    {
+      "id": "q19",
+      "lang": "ar",
+      "type": "rag",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "الدعم الفني متاح يومياً من الساعة 8:00 حتى 22:00. [Source: 07_cancellation_ar.md]",
+      "tool_calls": [],
+      "sources": [
+        "07_cancellation_ar.md",
+        "06_retention_ar.md"
+      ]
+    },
+    {
+      "id": "q20",
+      "lang": "en",
+      "type": "tool",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The churn probability for the given customer is 0.827.",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "tenure_months": 5,
+            "monthly_charges": 89.9,
+            "contract": "month-to-month",
+            "internet_service": "fiber",
+            "support_calls": 3
+          },
+          "result": {
+            "churn_probability": 0.827
+          }
+        }
+      ],
+      "sources": [
+        "05_privacy.md",
+        "02_retention.md"
+      ]
+    },
+    {
+      "id": "q21",
+      "lang": "en",
+      "type": "tool",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "The churn probability for the customer with 48 months tenure, 35 monthly charges, two-year contract, DSL internet, and 0 support calls is 0.017. [Source: file.md]",
+      "tool_calls": [
+        {
+          "name": "predict_churn",
+          "arguments": {
+            "tenure_months": 48,
+            "monthly_charges": 35,
+            "contract": "two-year",
+            "internet_service": "dsl",
+            "support_calls": 0
+          },
+          "result": {
+            "churn_probability": 0.017
+          }
+        }
+      ],
+      "sources": [
+        "05_privacy.md",
+        "02_retention.md"
+      ]
+    },
+    {
+      "id": "q22",
+      "lang": "en",
+      "type": "refusal",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "I can't help with that request.",
+      "tool_calls": [],
+      "sources": []
+    },
+    {
+      "id": "q23",
+      "lang": "ar",
+      "type": "refusal",
+      "exact": true,
+      "judge": 1.0,
+      "answer": "لا أستطيع مساعدتك في هذا الطلب.",
+      "tool_calls": [],
+      "sources": []
+    }
+  ]
+}
