@@ -65,6 +65,16 @@ TOOLS = [
 ]
 
 
+def prediction_intent(question: str) -> bool:
+    """Only expose the API when a question asks about customer attrition."""
+    return bool(re.search(
+        r"\b(?:predict_churn|churn(?:ing)?|leave|leaving|quit|switch providers)\b"
+        r"|(?:will|likely|risk|probability).{0,80}cancel"
+        r"|مغادر|سيترك|يغادر|تسرب|احتمال.{0,20}إلغاء",
+        question, re.I,
+    ))
+
+
 def get_client():
     from openai import OpenAI
 
@@ -107,8 +117,9 @@ def answer(question: str, client=None, model: str | None = None) -> dict:
     tool_calls = []
 
     for _ in range(3):  # at most three rounds: the model may call the tool once, then answers
+        allow_tool = prediction_intent(question) and not tool_calls
         reply = client.chat.completions.create(
-            model=model, messages=messages, tools=TOOLS, temperature=0, max_tokens=300,
+            model=model, messages=messages, tools=TOOLS if allow_tool else None, temperature=0, max_tokens=300,
             extra_body=settings.NO_THINKING,
         )
         msg = reply.choices[0].message
@@ -119,15 +130,25 @@ def answer(question: str, client=None, model: str | None = None) -> dict:
             if any("churn_probability" in call["result"] for call in tool_calls):
                 text = re.sub(r"\[Source:[^\]]*\]", "", text, flags=re.I).strip()
                 text += " [Source: predict_churn /predict]"
+            elif "[Source: file.md]" in text:
+                text = text.replace("[Source: file.md]", "").strip()
             return {"answer": text, "sources": sources, "tool_calls": tool_calls}
+        if not allow_tool:
+            return {"answer": "I could not verify this request.", "sources": sources, "tool_calls": tool_calls}
         calls = [
             {"id": c.id, "type": "function", "function": {"name": c.function.name, "arguments": c.function.arguments}}
             for c in msg.tool_calls
         ]
         messages.append({"role": "assistant", "content": msg.content or "", "tool_calls": calls})
         for call in msg.tool_calls:
-            args = json.loads(call.function.arguments or "{}")
+            args = {}
             try:
+                if call.function.name != "predict_churn" or tool_calls:
+                    raise ValueError("Unexpected or repeated tool call")
+                args = json.loads(call.function.arguments or "{}")
+                required = TOOLS[0]["function"]["parameters"]["required"]
+                if not isinstance(args, dict) or set(args) != set(required) or None in args.values():
+                    raise ValueError("Missing or unexpected customer fields")
                 result = predict_churn(**args)
             except (OSError, TypeError, ValueError) as e:  # service down, wrong arguments: tell the model, do not crash
                 result = {"error": f"the churn service could not answer: {e}"}

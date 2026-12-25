@@ -44,3 +44,23 @@ def test_golden_contract():
     assert all(row["expected"] and all(row["expected"]) for row in rows)
     assert exact("٢٥ ديناراً", ["25"])
     assert not exact("150 [Source: 03_support.md]", ["15", "3"])
+
+
+def test_tools_hidden_for_prices_and_enabled_for_prediction():
+    from unittest.mock import Mock
+
+    for question, enabled in [
+        ("How much does Fiber 500 cost?", False),
+        ("كم تكلفة باقة DSL؟", False),
+        ("Will this customer leave?", True),
+        ("ما احتمال مغادرة العميل؟", True),
+    ]:
+        client = FakeClient()
+        create = Mock(wraps=client.chat.completions.create)
+        client.chat.completions.create = create
+        if enabled:
+            # Inspect tool availability without performing a real HTTP call.
+            assert agent.prediction_intent(question)
+        else:
+            agent.answer(question, client=client)
+            assert create.call_args.kwargs["tools"] is None
